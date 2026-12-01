@@ -24,18 +24,16 @@ $activeCatSlug = $activeCategory['slug'] ?? '';
         <div class="container">
             <div class="row align-items-center g-3">
                 <!-- Logo -->
+                <!-- Logo -->
                 <div class="col-6 col-lg-3">
                     <a href="<?= viewUrl('/') ?>" class="text-white text-decoration-none d-inline-flex align-items-center gap-2">
-                        <span class="bg-white text-danger rounded-3 px-2 py-1 fw-bold fs-5">
-                            <i class="bi bi-phone-fill"></i>
-                        </span>
+                        <img src="<?= viewAsset('images/logo_DTD.png') ?>" alt="<?= viewE(APP_NAME) ?>" height="48" class="rounded-3 shadow-xs">
                         <div>
                             <div class="fw-bold fs-5 lh-1"><?= viewE(APP_NAME) ?></div>
                             <small class="ui-style-3 opacity-75">Smartphone Chính Hãng</small>
                         </div>
                     </a>
                 </div>
-
                 <!-- Thanh tìm kiếm -->
                 <div class="col-12 col-lg-5 order-3 order-lg-2">
                     <form action="<?= viewUrl('/products') ?>" method="GET" class="d-flex">
@@ -115,6 +113,7 @@ $activeCatSlug = $activeCategory['slug'] ?? '';
                     </a>
                 <?php endforeach; ?>
             </div>
+            
         </div>
     </nav>
 
