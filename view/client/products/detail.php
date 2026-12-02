@@ -1,8 +1,22 @@
 <?php
 
-$mainImage   = $images[0]['image_path'] ?? null;
-$avgRating   = $product['avg_rating'] !== null ? (float) $product['avg_rating'] : 0;
-$reviewCount = (int) ($product['review_count'] ?? 0);
+$product         = $product ?? [];
+$images          = $images ?? [];
+$variants        = $variants ?? [];
+$ramOptions      = $ramOptions ?? [];
+$storageOptions  = $storageOptions ?? [];
+$colorOptions    = $colorOptions ?? [];
+$specsList       = $specsList ?? [];
+$reviews         = $reviews ?? [];
+$isLoggedIn      = !empty($isLoggedIn);
+$userReview      = $userReview ?? null;
+$canReview       = !empty($canReview);
+$relatedProducts = $relatedProducts ?? [];
+$productCardView = dirname(__DIR__) . '/partials/product_card.php';
+
+$mainImage    = $images[0]['image_path'] ?? null;
+$avgRating    = isset($product['avg_rating']) && $product['avg_rating'] !== null ? (float) $product['avg_rating'] : 0;
+$reviewCount  = (int) ($product['review_count'] ?? 0);
 $variantsJson = json_encode($variants, JSON_UNESCAPED_UNICODE);
 ?>
 
@@ -35,8 +49,7 @@ $variantsJson = json_encode($variants, JSON_UNESCAPED_UNICODE);
                             <button
                                 type="button"
                                 class="dtd-thumb-btn <?= $idx === 0 ? 'active' : '' ?>"
-                                data-image="<?= viewE(viewImage($img['image_path'])) ?>"
-                            >
+                                data-image="<?= viewE(viewImage($img['image_path'])) ?>">
                                 <img src="<?= viewImage($img['image_path']) ?>" alt="Ảnh <?= $idx + 1 ?>">
                             </button>
                         <?php endforeach; ?>
@@ -232,8 +245,7 @@ $variantsJson = json_encode($variants, JSON_UNESCAPED_UNICODE);
                                         id="ratingStar<?= $star ?>"
                                         value="<?= $star ?>"
                                         <?= $star === 5 ? 'checked' : '' ?>
-                                        required
-                                    >
+                                        required>
                                     <label class="form-check-label small" for="ratingStar<?= $star ?>">
                                         <span class="text-warning"><i class="bi bi-star-fill"></i></span> <?= $star ?> sao
                                     </label>
@@ -252,8 +264,7 @@ $variantsJson = json_encode($variants, JSON_UNESCAPED_UNICODE);
                             minlength="5"
                             maxlength="1000"
                             placeholder="Chia sẻ trải nghiệm thực tế của bạn về thiết kế, hiệu năng, camera, pin..."
-                            required
-                        ></textarea>
+                            required></textarea>
                         <div class="form-text">Tối thiểu 5 ký tự, tối đa 1000 ký tự. Mỗi khách hàng được gửi 1 đánh giá cho mỗi sản phẩm.</div>
                     </div>
 
@@ -299,7 +310,7 @@ $variantsJson = json_encode($variants, JSON_UNESCAPED_UNICODE);
         <div class="row g-3">
             <?php foreach ($relatedProducts as $product): ?>
                 <div class="col-6 col-md-4 col-lg-3">
-                    <?php require APP_PATH . '/client/partials/product_card.php'; ?>
+                    <?php require $productCardView; ?>
                 </div>
             <?php endforeach; ?>
         </div>

@@ -1,12 +1,13 @@
 <?php
 
 /** @var array $product */
+$product     = $product ?? [];
 $origPrice   = (float) ($product['display_original_price'] ?? 0);
-$salePrice   = $product['display_sale_price'] !== null ? (float) $product['display_sale_price'] : null;
+$salePrice   = isset($product['display_sale_price']) && $product['display_sale_price'] !== null ? (float) $product['display_sale_price'] : null;
 $hasDiscount = $salePrice !== null && $salePrice > 0 && $salePrice < $origPrice;
 $finalPrice  = $hasDiscount ? $salePrice : $origPrice;
 $discountPct = $hasDiscount ? (int) round((($origPrice - $salePrice) / $origPrice) * 100) : 0;
-$avgRating   = $product['avg_rating'] !== null ? (float) $product['avg_rating'] : 0;
+$avgRating   = isset($product['avg_rating']) && $product['avg_rating'] !== null ? (float) $product['avg_rating'] : 0;
 $reviewCount = (int) ($product['review_count'] ?? 0);
 ?>
 <div class="dtd-product-card">

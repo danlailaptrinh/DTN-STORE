@@ -1,19 +1,22 @@
 <?php
 
 
-$currentUser   = viewGetUser();
-$cartCount     = viewCartCount();
-$flash         = viewGetFlash();
-$navCategories = $navCategories ?? [];
-$keywordValue  = $keyword ?? '';
-$activeCatSlug = $activeCategory['slug'] ?? '';
+$appName        = defined('APP_NAME') ? (string) constant('APP_NAME') : 'DTD STORE';
+$pageTitle      = $pageTitle ?? $appName;
+$currentUser    = viewGetUser();
+$cartCount      = viewCartCount();
+$flash          = viewGetFlash();
+$navCategories  = $navCategories ?? [];
+$keywordValue   = $keyword ?? '';
+$activeCategory = $activeCategory ?? null;
+$activeCatSlug  = is_array($activeCategory) ? ($activeCategory['slug'] ?? '') : '';
 ?>
 <!DOCTYPE html>
 <html lang="vi">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><?= viewE($pageTitle ?? APP_NAME) ?></title>
+    <title><?= viewE($pageTitle) ?></title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
     <link href="<?= viewAsset('css/client.css') ?>" rel="stylesheet">
@@ -24,19 +27,22 @@ $activeCatSlug = $activeCategory['slug'] ?? '';
         <div class="container">
             <div class="row align-items-center g-3">
                 <!-- Logo -->
-                <!-- Logo -->
                 <div class="col-6 col-lg-3">
                     <a href="<?= viewUrl('/') ?>" class="text-white text-decoration-none d-inline-flex align-items-center gap-2">
-                        <img src="<?= viewAsset('images/logo_DTD.png') ?>" alt="<?= viewE(APP_NAME) ?>" height="48" class="rounded-3 shadow-xs">
+                        <span class="bg-white text-danger rounded-3 px-2 py-1 fw-bold fs-5">
+                            <i class="bi bi-phone-fill"></i>
+                        </span>
                         <div>
-                            <div class="fw-bold fs-5 lh-1"><?= viewE(APP_NAME) ?></div>
+                            <div class="fw-bold fs-5 lh-1"><?= viewE($appName) ?></div>
                             <small class="ui-style-3 opacity-75">Smartphone Chính Hãng</small>
                         </div>
                     </a>
                 </div>
+
                 <!-- Thanh tìm kiếm -->
                 <div class="col-12 col-lg-5 order-3 order-lg-2">
                     <form action="<?= viewUrl('/products') ?>" method="GET" class="d-flex">
+                        <input type="hidden" name="route" value="/products">
                         <input
                             type="text"
                             name="keyword"
@@ -103,7 +109,7 @@ $activeCatSlug = $activeCategory['slug'] ?? '';
         <div class="container">
             <div class="d-flex align-items-center gap-2 py-2 overflow-auto">
                 <a href="<?= viewUrl('/products') ?>"
-                   class="dtd-category-link <?= ($activeCatSlug === '' && str_contains($_SERVER['REQUEST_URI'] ?? '', '/products')) ? 'active' : '' ?>">
+                   class="dtd-category-link <?= ($activeCatSlug === '' && rtrim((string) ($_GET['route'] ?? '/'), '/') === '/products') ? 'active' : '' ?>">
                     <i class="bi bi-grid me-1"></i>Tất cả điện thoại
                 </a>
                 <?php foreach ($navCategories as $cat): ?>
@@ -113,7 +119,6 @@ $activeCatSlug = $activeCategory['slug'] ?? '';
                     </a>
                 <?php endforeach; ?>
             </div>
-            
         </div>
     </nav>
 

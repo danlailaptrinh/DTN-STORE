@@ -1,5 +1,6 @@
 
 
+<?php $appName = defined('APP_NAME') ? (string) constant('APP_NAME') : 'DTD STORE'; ?>
         </div>
     </main>
 
@@ -9,7 +10,7 @@
             <div class="row g-4 pb-4 border-bottom border-secondary">
                 <div class="col-md-4">
                     <h5 class="fw-bold text-white mb-3">
-                        <i class="bi bi-phone-fill text-danger me-2"></i><?= viewE(APP_NAME) ?>
+                        <i class="bi bi-phone-fill text-danger me-2"></i><?= viewE($appName) ?>
                     </h5>
                     <p class="text-secondary small mb-2">
                         Hệ thống bán lẻ điện thoại thông minh chính hãng với đầy đủ phiên bản RAM, dung lượng và màu sắc.
@@ -38,7 +39,7 @@
                 </div>
             </div>
             <div class="pt-3 text-center small text-secondary">
-                &copy; <?= date('Y') ?> <?= viewE(APP_NAME) ?> - Đồ án Website Thương Mại Điện Tử Bán Điện Thoại.
+                &copy; <?= date('Y') ?> <?= viewE($appName) ?> - Đồ án Website Thương Mại Điện Tử Bán Điện Thoại.
             </div>
         </div>
     </footer>

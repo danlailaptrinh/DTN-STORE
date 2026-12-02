@@ -121,12 +121,24 @@ function initVariantSelector() {
             btn.classList.toggle('active', exists && val === selectedColor);
         });
 
-        // 6. Xác định chính xác biến thể đang chọn và cập nhật giá + variant_id
+        // 6. Xác định chính xác biến thể đang chọn và cập nhật giá + variant_id + tồn kho
         const matched = findMatchingVariant(selectedRam, selectedStorage, selectedColor);
+        const qtyInput = document.querySelector('.qty-control input[type="number"]');
         if (matched) {
+            const stock = Number(matched.stock_quantity ?? 0);
+            const inStock = stock > 0;
             variantIdInput.value = matched.id;
+
             if (addToCartBtn) {
-                addToCartBtn.disabled = false;
+                addToCartBtn.disabled = !inStock;
+            }
+            if (qtyInput) {
+                const maxQty = inStock ? Math.min(99, stock) : 1;
+                qtyInput.max = String(maxQty);
+                const currentQty = parseInt(qtyInput.value, 10) || 1;
+                if (currentQty > maxQty) {
+                    qtyInput.value = String(maxQty);
+                }
             }
 
             const price = Number(matched.price);
@@ -154,8 +166,11 @@ function initVariantSelector() {
                 }
             }
             if (selectedLabel) {
+                const stockText = inStock ? ' (Còn ' + stock + ' sản phẩm)' : ' (Hết hàng)';
                 selectedLabel.textContent =
-                    'Đã chọn: ' + matched.ram + ' / ' + matched.storage + ' / ' + matched.color;
+                    'Đã chọn: ' + matched.ram + ' / ' + matched.storage + ' / ' + matched.color + stockText;
+                selectedLabel.classList.toggle('text-success', inStock);
+                selectedLabel.classList.toggle('text-danger', !inStock);
             }
         } else {
             variantIdInput.value = '';
@@ -210,7 +225,8 @@ function initQuantityInputs() {
 
         plusBtn.addEventListener('click', () => {
             const current = parseInt(input.value, 10) || 1;
-            if (current < 99) {
+            const maxVal = parseInt(input.max, 10) || 99;
+            if (current < maxVal) {
                 input.value = current + 1;
             }
         });

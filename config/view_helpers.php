@@ -50,7 +50,7 @@ if (!function_exists('viewPrice')) {
 if (!function_exists('viewCsrfToken')) {
     function viewCsrfToken(): string
     {
-        return SecurityHelper::getCsrfToken();
+        return SecurityHelper::csrfToken();
     }
 }
 

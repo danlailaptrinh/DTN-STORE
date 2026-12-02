@@ -1,10 +1,22 @@
 <?php
 
+$keyword         = $keyword ?? '';
+$selectedCatId   = (int) ($selectedCatId ?? 0);
+$priceRange      = $priceRange ?? '';
+$sort            = $sort ?? 'newest';
+$activeCategory  = $activeCategory ?? null;
+$totalItems      = (int) ($totalItems ?? 0);
+$navCategories   = $navCategories ?? [];
+$products        = $products ?? [];
+$totalPages      = (int) ($totalPages ?? 1);
+$currentPage     = (int) ($currentPage ?? 1);
+$productCardView = dirname(__DIR__) . '/partials/product_card.php';
+
 $queryBase = [
-    'keyword'     => $keyword ?? '',
+    'keyword'     => $keyword,
     'category'    => $selectedCatId > 0 ? $selectedCatId : '',
-    'price_range' => $priceRange ?? '',
-    'sort'        => $sort ?? 'newest',
+    'price_range' => $priceRange,
+    'sort'        => $sort,
 ];
 ?>
 
@@ -20,6 +32,7 @@ $queryBase = [
 
 <!-- BỘ LỌC & SẮP XẾP -->
 <form action="<?= viewUrl('/products') ?>" method="GET" class="card border-0 shadow-sm mb-4">
+    <input type="hidden" name="route" value="/products">
     <div class="card-body">
         <div class="row g-3 align-items-end">
             <div class="col-md-3">
@@ -29,8 +42,7 @@ $queryBase = [
                     name="keyword"
                     class="form-control"
                     placeholder="VD: iPhone 17, Galaxy S25..."
-                    value="<?= viewE($keyword ?? '') ?>"
-                >
+                    value="<?= viewE($keyword ?? '') ?>">
             </div>
 
             <div class="col-md-3">
@@ -52,15 +64,15 @@ $queryBase = [
                     <option value="under_20" <?= $priceRange === 'under_20' ? 'selected' : '' ?>>Dưới 20 triệu</option>
                     <option value="20_to_30" <?= $priceRange === '20_to_30' ? 'selected' : '' ?>>20 - 30 triệu</option>
                     <option value="30_to_40" <?= $priceRange === '30_to_40' ? 'selected' : '' ?>>30 - 40 triệu</option>
-                    <option value="over_40"  <?= $priceRange === 'over_40'  ? 'selected' : '' ?>>Trên 40 triệu</option>
+                    <option value="over_40" <?= $priceRange === 'over_40'  ? 'selected' : '' ?>>Trên 40 triệu</option>
                 </select>
             </div>
 
             <div class="col-md-2">
                 <label class="form-label small fw-semibold">Sắp xếp</label>
                 <select name="sort" class="form-select">
-                    <option value="newest"     <?= $sort === 'newest'     ? 'selected' : '' ?>>Mới nhất</option>
-                    <option value="price_asc"  <?= $sort === 'price_asc'  ? 'selected' : '' ?>>Giá tăng dần</option>
+                    <option value="newest" <?= $sort === 'newest'     ? 'selected' : '' ?>>Mới nhất</option>
+                    <option value="price_asc" <?= $sort === 'price_asc'  ? 'selected' : '' ?>>Giá tăng dần</option>
                     <option value="price_desc" <?= $sort === 'price_desc' ? 'selected' : '' ?>>Giá giảm dần</option>
                 </select>
             </div>
@@ -82,7 +94,7 @@ $queryBase = [
     <div class="row g-3">
         <?php foreach ($products as $product): ?>
             <div class="col-6 col-md-4 col-lg-3">
-                <?php require APP_PATH . '/client/partials/product_card.php'; ?>
+                <?php require $productCardView; ?>
             </div>
         <?php endforeach; ?>
     </div>
@@ -93,9 +105,11 @@ $queryBase = [
             <ul class="pagination">
                 <?php for ($i = 1; $i <= $totalPages; $i++): ?>
                     <?php
-                    $params         = array_filter($queryBase, fn($v) => $v !== '' && $v !== null);
+                    $params         = array_filter($queryBase, static function ($v) {
+                        return $v !== '' && $v !== null;
+                    });
                     $params['page'] = $i;
-                    $pageUrl        = viewUrl('/products') . '?' . http_build_query($params);
+                    $pageUrl        = viewUrl('/products?' . http_build_query($params));
                     ?>
                     <li class="page-item <?= $i === $currentPage ? 'active' : '' ?>">
                         <a class="page-link <?= $i === $currentPage ? 'bg-danger border-danger' : 'text-danger' ?>" href="<?= viewE($pageUrl) ?>">

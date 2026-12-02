@@ -1,5 +1,11 @@
 <?php
 
+$appName             = defined('APP_NAME') ? (string) constant('APP_NAME') : 'DTD STORE';
+$featuredProducts    = $featuredProducts ?? [];
+$promoProducts       = $promoProducts ?? [];
+$newestProducts      = $newestProducts ?? [];
+$bestSellingProducts = $bestSellingProducts ?? [];
+$productCardView     = __DIR__ . '/partials/product_card.php';
 ?>
 
 <!-- BANNER QUẢNG CÁO -->
@@ -10,7 +16,7 @@
                 <span class="badge bg-white text-danger align-self-start mb-3 px-3 py-2 fw-bold">
                     SIÊU SALE SMARTPHONE CHÍNH HÃNG
                 </span>
-                <h1 class="display-6 fw-bold mb-3">Đỉnh cao công nghệ trong tầm tay tại <?= viewE(APP_NAME) ?></h1>
+                <h1 class="display-6 fw-bold mb-3">Đỉnh cao công nghệ trong tầm tay tại <?= viewE($appName) ?></h1>
                 <p class="mb-4 opacity-90">
                     Đầy đủ các phiên bản RAM, bộ nhớ trong và màu sắc thời thượng từ iPhone, Samsung, Xiaomi, OPPO, Vivo, Realme.
                 </p>
@@ -18,7 +24,7 @@
                     <a href="<?= viewUrl('/products') ?>" class="btn btn-light text-danger fw-bold px-4 py-2">
                         Khám phá ngay <i class="bi bi-arrow-right ms-1"></i>
                     </a>
-                    <a href="<?= viewUrl('/category/iphone') ?>" class="btn btn-outline-light px-4 py-2">
+                    <a href="<?= viewUrl('/category/apple') ?>" class="btn btn-outline-light px-4 py-2">
                         Xem iPhone mới
                     </a>
                 </div>
@@ -62,7 +68,7 @@
     <div class="row g-3">
         <?php foreach ($featuredProducts as $product): ?>
             <div class="col-6 col-md-4 col-lg-3">
-                <?php require APP_PATH . '/client/partials/product_card.php'; ?>
+                <?php require $productCardView; ?>
             </div>
         <?php endforeach; ?>
     </div>
@@ -79,7 +85,7 @@
     <div class="row g-3">
         <?php foreach ($promoProducts as $product): ?>
             <div class="col-6 col-md-4 col-lg-3">
-                <?php require APP_PATH . '/client/partials/product_card.php'; ?>
+                <?php require $productCardView; ?>
             </div>
         <?php endforeach; ?>
     </div>
@@ -96,7 +102,7 @@
     <div class="row g-3">
         <?php foreach ($newestProducts as $product): ?>
             <div class="col-6 col-md-4 col-lg-3">
-                <?php require APP_PATH . '/client/partials/product_card.php'; ?>
+                <?php require $productCardView; ?>
             </div>
         <?php endforeach; ?>
     </div>
@@ -113,7 +119,7 @@
     <div class="row g-3">
         <?php foreach ($bestSellingProducts as $product): ?>
             <div class="col-6 col-md-4 col-lg-3">
-                <?php require APP_PATH . '/client/partials/product_card.php'; ?>
+                <?php require $productCardView; ?>
             </div>
         <?php endforeach; ?>
     </div>
