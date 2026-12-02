@@ -51,7 +51,36 @@ switch ($route) {
     case '/checkout':
     case '/orders':
     case '/login':
+         require_once __DIR__ . '/config/pdo.php';
+    require_once __DIR__ . '/controller/AuthController.php';
+
+    $controller = new AuthController($pdo);
+
+    if ($_SERVER['REQUEST_METHOD'] === 'GET') {
+        $controller->loginForm();
+    } elseif ($_SERVER['REQUEST_METHOD'] === 'POST') {
+        $controller->login();
+    } else {
+        http_response_code(405);
+        exit('Phương thức không được hỗ trợ');
+    }
+    exit;
+
     case '/register':
+         require_once __DIR__ . '/config/pdo.php';
+    require_once __DIR__ . '/controller/AuthController.php';
+
+    $controller = new AuthController($pdo);
+
+    if ($_SERVER['REQUEST_METHOD'] === 'GET') {
+        $controller->registerForm();
+    } elseif ($_SERVER['REQUEST_METHOD'] === 'POST') {
+        $controller->register();
+    } else {
+        http_response_code(405);
+        exit('Phương thức không được hỗ trợ');
+    }
+    exit;
     case '/account':
     case '/account/edit':
         http_response_code(501);

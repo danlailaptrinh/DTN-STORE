@@ -34,16 +34,10 @@ class SessionHelper
         return $flash;
     }
 
-    public static function getUser(): ?array
-    {
-        self::start();
+ public static function getUser(): ?array
+{
+    self::start();
 
-        return $_SESSION['user'] ?? [
-            'id' => 1,
-            'full_name' => 'Nguyễn Quản Trị',
-            'email' => 'admin@dtdstore.vn',
-            'role_id' => 1,
-            'role_name' => 'admin'
-        ];
-    }
+    return $_SESSION['user'] ?? null;
+}
 }

@@ -23,9 +23,12 @@ $activeMenu = $activeMenu ?? 'dashboard';
         <!-- SIDEBAR ADMIN -->
         <aside class="dashboard-sidebar p-3 d-flex flex-column">
             <div class="brand-box pb-3 mb-3 d-flex align-items-center justify-content-between">
-                <a href="<?= SecurityHelper::url('/admin') ?>" class="text-white text-decoration-none fw-bold fs-5">
-                    <i class="bi bi-phone-fill text-danger me-2"></i><?= SecurityHelper::e(APP_NAME) ?>
-                    <span class="ui-style-2 badge bg-danger ms-1">ADMIN</span>
+                <a href="<?= SecurityHelper::url('/admin') ?>" class="text-white text-decoration-none d-inline-flex align-items-center gap-2">
+                    <img src="<?= SecurityHelper::asset('images/logo_DTD.png') ?>" alt="<?= SecurityHelper::e(APP_NAME) ?>" height="50" class="rounded-2">
+                    <div class="d-flex align-items-center">
+                        <span class="fw-bold fs-5"><?= SecurityHelper::e(APP_NAME) ?></span>
+                        <span class="ui-style-2 badge bg-danger ms-2">ADMIN</span>
+                    </div>
                 </a>
             </div>
 
