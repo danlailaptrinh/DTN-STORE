@@ -84,7 +84,7 @@ use App\Helpers\SecurityHelper;
                                     <i class="bi bi-eye me-1"></i>Chi tiết & Quyền
                                 </a>
 
-                                <?php if ((int) $u['id'] !== (int) $currentUser['id']): ?>
+                                <?php if ((int) $u['id'] !== (int) ($currentUse['id'] ?? 0)): ?>
                                     <form action="<?= SecurityHelper::url('/admin/users/toggle-status') ?>" method="POST" class="d-inline">
                                         <?= SecurityHelper::csrfField() ?>
                                         <input type="hidden" name="user_id" value="<?= (int) $u['id'] ?>">

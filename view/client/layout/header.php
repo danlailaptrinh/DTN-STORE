@@ -37,6 +37,7 @@ $activeCatSlug = $activeCategory['slug'] ?? '';
                 <!-- Thanh tìm kiếm -->
                 <div class="col-12 col-lg-5 order-3 order-lg-2">
                     <form action="<?= viewUrl('/products') ?>" method="GET" class="d-flex">
+                        <input type="hidden" name="route" value="/products">
                         <input
                             type="text"
                             name="keyword"

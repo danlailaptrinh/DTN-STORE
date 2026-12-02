@@ -1,9 +1,13 @@
 <?php
 
+use App\Helpers\AuthMiddleware;
 use App\Helpers\SecurityHelper;
 use App\Helpers\SessionHelper;
 
 require_once __DIR__ . '/../config/view_helpers.php';
+require_once __DIR__ . '/../admin/helpers/AuthMiddleware.php';
+
+AuthMiddleware::requireRole(['admin', 'employee']);
 
 if (!defined('APP_NAME')) {
     define('APP_NAME', 'DTD STORE');

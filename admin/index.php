@@ -1,10 +1,12 @@
 <?php
 
+use App\Helpers\AuthMiddleware;
 use App\Helpers\SecurityHelper;
 use App\Helpers\SessionHelper;
 
 require_once __DIR__ . '/helpers/SessionHelper.php';
 require_once __DIR__ . '/helpers/SecurityHelper.php';
+require_once __DIR__ . '/helpers/AuthMiddleware.php';
 
 SessionHelper::start();
 
@@ -27,12 +29,14 @@ if ($route === '/logout') {
             http_response_code(403);
             exit('CSRF không hợp lệ');
         }
-        unset($_SESSION['user']);
-        session_destroy();
+        SessionHelper::logout();
     }
     header('Location: ' . SecurityHelper::url('/'), true, 302);
     exit;
 }
+
+// Bảo vệ toàn bộ khu vực /admin
+AuthMiddleware::requireRole('admin');
 
 // 2. Các route MVC chính thức đã kết nối Controller & Model thật (MySQL)
 if (preg_match('~^/admin/products(?:$|/(?:create|store|edit/[1-9][0-9]*|update/[1-9][0-9]*|[1-9][0-9]*/(?:variants(?:/store)?|images(?:/(?:upload|primary|delete))?)))$~', $route)) {
@@ -234,8 +238,7 @@ if (preg_match('~^/admin/users?(?:$|/(?:[1-9][0-9]*|create|store|update-role|edi
             http_response_code(405);
             exit('Chỉ chấp nhận POST');
         }
-        $controller->toggleStatus();
-    
+        $controller->toggleStatus();  
     } 
     exit;
 }

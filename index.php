@@ -3,6 +3,7 @@
 use App\Helpers\SecurityHelper;
 
 require_once __DIR__ . '/config/view_helpers.php';
+require_once __DIR__ . '/config/pdo.php';
 
 if (!defined('APP_PATH')) {
     define('APP_PATH', __DIR__ . '/view');
@@ -14,73 +15,42 @@ if (!is_string($route) || strlen($route) > 200) {
     exit('Route không hợp lệ');
 }
 
-$renderClientPage = static function (string $viewFile, array $data = []): void {
-    extract($data, EXTR_SKIP);
-    $navCategories = $navCategories ?? [];
-    require APP_PATH . '/client/layout/header.php';
-    require $viewFile;
-    require APP_PATH . '/client/layout/footer.php';
-};
-
 switch ($route) {
     case '/':
     case '':
-        $renderClientPage(APP_PATH . '/client/home.php', [
-            'pageTitle' => APP_NAME . ' - Hệ thống bán lẻ điện thoại chính hãng',
-            'featuredProducts' => [],
-            'promoProducts' => [],
-            'newestProducts' => [],
-            'bestSellingProducts' => [],
-        ]);
+        require_once __DIR__ . '/controller/HomeController.php';
+        (new HomeController($pdo))->index();
+        break;
+
+    case '/login':
+        require_once __DIR__ . '/controller/AuthController.php';
+        $authController = new AuthController($pdo);
+        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+            $authController->login();
+        } else {
+            $authController->loginForm();
+        }
+        break;
+
+    case '/register':
+        require_once __DIR__ . '/controller/AuthController.php';
+        $authController = new AuthController($pdo);
+        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+            $authController->register();
+        } else {
+            $authController->registerForm();
+        }
         break;
 
     case '/logout':
-        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-            if (!SecurityHelper::verifyCsrfToken($_POST['csrf_token'] ?? null)) {
-                http_response_code(403);
-                exit('CSRF không hợp lệ');
-            }
-            unset($_SESSION['user']);
-            session_destroy();
-        }
-        header('Location: ' . SecurityHelper::url('/'), true, 302);
-        exit;
+        require_once __DIR__ . '/controller/AuthController.php';
+        (new AuthController($pdo))->logout();
+        break;
 
     case '/products':
     case '/cart':
     case '/checkout':
     case '/orders':
-    case '/login':
-         require_once __DIR__ . '/config/pdo.php';
-    require_once __DIR__ . '/controller/AuthController.php';
-
-    $controller = new AuthController($pdo);
-
-    if ($_SERVER['REQUEST_METHOD'] === 'GET') {
-        $controller->loginForm();
-    } elseif ($_SERVER['REQUEST_METHOD'] === 'POST') {
-        $controller->login();
-    } else {
-        http_response_code(405);
-        exit('Phương thức không được hỗ trợ');
-    }
-    exit;
-
-    case '/register':
-         require_once __DIR__ . '/config/pdo.php';
-    require_once __DIR__ . '/controller/AuthController.php';
-
-    $controller = new AuthController($pdo);
-
-    if ($_SERVER['REQUEST_METHOD'] === 'GET') {
-        $controller->registerForm();
-    } elseif ($_SERVER['REQUEST_METHOD'] === 'POST') {
-        $controller->register();
-    } else {
-        http_response_code(405);
-        exit('Phương thức không được hỗ trợ');
-    }
-    exit;
     case '/account':
     case '/account/edit':
         http_response_code(501);
@@ -101,8 +71,14 @@ switch ($route) {
         break;
 
     default:
+        if (preg_match('~^/product/([a-zA-Z0-9_-]+)$~', $route, $m) === 1) {
+            require_once __DIR__ . '/controller/ProductController.php';
+            (new ProductController($pdo))->detail($m[1]);
+            break;
+        }
+
         if (
-            preg_match('~^/(?:product|category)/[a-zA-Z0-9_-]+$~', $route) === 1
+            preg_match('~^/category/[a-zA-Z0-9_-]+$~', $route) === 1
             || preg_match('~^/orders/[1-9][0-9]*(?:/(?:qr|success))?$~', $route) === 1
         ) {
             http_response_code(501);
