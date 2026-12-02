@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Máy chủ: 127.0.0.1:3306
--- Thời gian đã tạo: Th10 27, 2026 lúc 08:08 AM
+-- Thời gian đã tạo: Th12 01, 2026 lúc 11:43 AM
 -- Phiên bản máy phục vụ: 8.3.0
 -- Phiên bản PHP: 8.2.18
 
@@ -38,7 +38,7 @@ CREATE TABLE IF NOT EXISTS `categories` (
   `updated_at` datetime DEFAULT NULL ON UPDATE CURRENT_TIMESTAMP,
   PRIMARY KEY (`category_id`),
   UNIQUE KEY `slug` (`slug`)
-) ENGINE=InnoDB AUTO_INCREMENT=7 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=8 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 --
 -- Đang đổ dữ liệu cho bảng `categories`
@@ -49,8 +49,8 @@ INSERT INTO `categories` (`category_id`, `category_name`, `slug`, `is_visible`, 
 (2, 'Samsung', 'samsung', 1, NULL, '2026-11-21 07:03:14', NULL),
 (3, 'Xiaomi', 'xiaomi', 1, NULL, '2026-11-21 07:03:14', NULL),
 (4, 'OPPO', 'oppo', 1, NULL, '2026-11-21 07:03:14', NULL),
-(5, 'Google', 'google', 1, NULL, '2026-11-21 07:03:14', NULL),
-(6, 'Google Pixel', 'google-pixel', 1, NULL, '2026-11-27 14:43:06', '2026-11-27 14:55:45');
+(5, 'Google', 'google', 1, 'điện thoại androi', '2026-11-21 07:03:14', '2026-11-27 15:12:35'),
+(6, 'Google Pixel', 'google-pixel', 1, 'điện thoại xịn nhất của google', '2026-11-27 14:43:06', '2026-11-27 15:12:24');
 
 -- --------------------------------------------------------
 
@@ -210,8 +210,8 @@ INSERT INTO `products` (`product_id`, `category_id`, `product_name`, `brand`, `d
 (6, 4, 'OPPO Reno13 5G', 'OPPO', 'Sản phẩm OPPO Reno13 5G chính hãng, màn hình 6,59″, vi xử lý Dimensity 8350. Bảo hành 12 tháng tại hệ thống XSHOP toàn quốc.', '[\"phone-6.webp\"]', 'dang_ban', '2026-11-18 13:19:37', 13490000.00, 15990000.00, '6,59″', 'Dimensity 8350', '', 'oppo-reno13-5g-6', NULL, 0, NULL),
 (7, 5, 'Google Pixel 9', 'Google', 'Sản phẩm Google Pixel 9 chính hãng, màn hình 6,3″, vi xử lý Google Tensor G4. Bảo hành 12 tháng tại hệ thống XSHOP toàn quốc.', '[\"phone-7.webp\"]', 'dang_ban', '2026-11-18 13:19:37', 15990000.00, 18990000.00, '6,3″', 'Google Tensor G4', '', 'google-pixel-9-7', NULL, 0, NULL),
 (8, 3, 'Xiaomi Redmi Note 14', 'Xiaomi', 'Sản phẩm Xiaomi Redmi Note 14 chính hãng, màn hình 6,67″, vi xử lý Helio G99-Ultra. Bảo hành 12 tháng tại hệ thống XSHOP toàn quốc.', '[\"phone-8.webp\"]', 'dang_ban', '2026-11-18 13:19:37', 4690000.00, 5290000.00, '6,67″', 'Helio G99-Ultra', '', 'xiaomi-redmi-note-14-8', NULL, 0, NULL),
-(11, 1, 'iphone duo', 'Apple', '123', '[\"uploads/7b144db29a7482f7dcff9668620f6dbe.png\"]', 'dang_ban', '2026-11-18 13:32:28', 50000000.00, 60000000.00, '7.6', 'a18', 'bán chạy', 'iphone-duo-11', NULL, 0, '2026-11-25 16:35:05'),
-(15, 5, 'iPhone 17 Pro Max', 'Apple', '1235', '[\"assets/uploads/products/c553070120c6bca3813dbfdb33ca662e.png\", \"assets/uploads/products/72552c0813842d080837a6f3383d2d3d.png\"]', 'dang_ban', '2026-11-23 18:27:34', 34990000.00, 37990000.00, '', 'A19 Pro', 'Hàng mới', NULL, NULL, 0, '2026-11-25 14:40:40');
+(11, 1, 'iphone duo', 'Apple', '123', '[\"uploads/7b144db29a7482f7dcff9668620f6dbe.png\"]', 'dang_ban', '2026-11-18 13:32:28', 50000000.00, 60000000.00, '7.6', 'a18', 'bán chạy', 'iphone-duo-11', NULL, 1, '2026-11-27 15:39:28'),
+(15, 5, 'iPhone 17 Pro Max', 'Google', '1235', '[\"assets/uploads/products/c553070120c6bca3813dbfdb33ca662e.png\", \"assets/uploads/products/72552c0813842d080837a6f3383d2d3d.png\"]', 'dang_ban', '2026-11-23 18:27:34', 34990000.00, 37990000.00, '', 'A19 Pro', 'Hàng mới', NULL, NULL, 1, '2026-11-27 15:39:22');
 
 -- --------------------------------------------------------
 
@@ -303,7 +303,16 @@ CREATE TABLE IF NOT EXISTS `roles` (
   `description` text,
   PRIMARY KEY (`role_id`),
   UNIQUE KEY `role_name` (`role_name`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+--
+-- Đang đổ dữ liệu cho bảng `roles`
+--
+
+INSERT INTO `roles` (`role_id`, `role_name`, `description`) VALUES
+(1, 'admin', 'Quản trị viên hệ thống, toàn quyền quản lý'),
+(2, 'employee', 'Nhân viên xử lý đơn hàng và chăm sóc khách hàng'),
+(3, 'customer', 'Khách hàng mua sắm trên hệ thống');
 
 -- --------------------------------------------------------
 
@@ -326,7 +335,18 @@ CREATE TABLE IF NOT EXISTS `users` (
   PRIMARY KEY (`user_id`),
   UNIQUE KEY `email` (`email`),
   KEY `fk_users_roles` (`role_id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+--
+-- Đang đổ dữ liệu cho bảng `users`
+--
+
+INSERT INTO `users` (`user_id`, `role_id`, `full_name`, `email`, `password_hash`, `phone`, `status`, `created_at`, `address`, `updated_at`) VALUES
+(1, 1, 'Nguyễn Quản Trị', 'admin@dtdshop.vn', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', '0901000001', '1', '2026-11-29 19:08:17', 'Trụ sở chính DTD Shop, Hà Nội', '2026-11-29 20:58:23'),
+(2, 2, 'Trần Nhân Viên 1', 'nv1@dtdshop.vn', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', '0902000002', '1', '2026-11-29 19:08:17', 'Cơ sở 1, Quận Cầu Giấy, Hà Nội', '2026-11-29 20:58:23'),
+(3, 2, 'Lê Nhân Viên 2', 'nv2@dtdshop.vn', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', '0902000003', '1', '2026-11-29 19:08:17', 'Cơ sở 2, Quận 1, TP.HCM', '2026-11-29 20:58:23'),
+(4, 3, 'Phạm Khách Hàng A', 'khachhang1@gmail.com', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', '0988111222', '1', '2026-11-29 19:08:17', 'Số 15 Phố Huế, Hai Bà Trưng, Hà Nội', '2026-11-29 20:58:23'),
+(5, 3, 'Hoàng Khách Hàng B', 'khachhang2@gmail.com', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', '0977333444', '1', '2026-11-29 19:08:17', 'Số 220 Nguyễn Trãi, Thanh Xuân, Hà Nội', '2026-11-29 20:58:23');
 
 --
 -- Các ràng buộc cho các bảng đã đổ

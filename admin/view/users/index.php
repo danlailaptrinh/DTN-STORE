@@ -1,4 +1,5 @@
 <?php
+
 use App\Helpers\SecurityHelper;
 ?>
 
@@ -14,6 +15,7 @@ use App\Helpers\SecurityHelper;
 
 <!-- TÌM KIẾM & LỌC VAI TRÒ -->
 <form action="<?= SecurityHelper::url('/admin/users') ?>" method="GET" class="card border-0 shadow-sm mb-4">
+    <input type="hidden" name="route" value="/admin/users">
     <div class="card-body">
         <div class="row g-3 align-items-end">
             <div class="col-md-5">
@@ -101,7 +103,9 @@ use App\Helpers\SecurityHelper;
                         </tr>
                     <?php endforeach; ?>
                 <?php else: ?>
-                    <tr><td colspan="7" class="text-center text-muted py-4">Không có người dùng nào phù hợp.</td></tr>
+                    <tr>
+                        <td colspan="7" class="text-center text-muted py-4">Không có người dùng nào phù hợp.</td>
+                    </tr>
                 <?php endif; ?>
             </tbody>
         </table>

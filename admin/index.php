@@ -193,6 +193,52 @@ if ($route === '/admin/categories/delete') {
     exit;
 }
 
+// Router quản lý người dùng & phân quyền (hỗ trợ cả /admin/users và /admin/user)
+if (preg_match('~^/admin/users?(?:$|/(?:[1-9][0-9]*|create|store|update-role|edit/[1-9][0-9]*|update/[1-9][0-9]*|delete|toggle-status))$~', $route)) {
+    require_once __DIR__ . '/../config/pdo.php';
+    require_once __DIR__ . '/controller/UserController.php';
+    $controller = new UserController($pdo);
+
+    if ($route === '/admin/users' || $route === '/admin/user') {
+        if ($_SERVER['REQUEST_METHOD'] !== 'GET') {
+            http_response_code(405);
+            exit('Chỉ chấp nhận GET');
+        }
+        $controller->index();
+    } elseif (preg_match('~^/admin/users?/([1-9][0-9]*)$~', $route, $m)) {
+        if ($_SERVER['REQUEST_METHOD'] !== 'GET') {
+            http_response_code(405);
+            exit('Chỉ chấp nhận GET');
+        }
+        $controller->detail((int) $m[1]);
+    } elseif ($route === '/admin/users/update-role') {
+        if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+            http_response_code(405);
+            exit('Chỉ chấp nhận POST');
+        }
+        $controller->updateRole();
+    } elseif ($route === '/admin/users/create') {
+        if ($_SERVER['REQUEST_METHOD'] !== 'GET') {
+            http_response_code(405);
+            exit('Chỉ chấp nhận GET');
+        }
+        $controller->create();
+    } elseif ($route === '/admin/users/store') {
+        if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+            http_response_code(405);
+            exit('Chỉ chấp nhận POST');
+        }
+        $controller->store();
+    } elseif ($route === '/admin/users/toggle-status') {
+        if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+            http_response_code(405);
+            exit('Chỉ chấp nhận POST');
+        }
+        $controller->toggleStatus();
+    
+    } 
+    exit;
+}
 // 3. Các route Admin đã khai báo theo cấu trúc dự án nhưng chưa triển khai Controller/Model
 $currentUser = SessionHelper::getUser();
 $unimplementedMeta = null;
@@ -201,8 +247,6 @@ if ($route === '/admin' || $route === '/admin/') {
     $unimplementedMeta = ['menu' => 'dashboard', 'title' => 'Tổng quan hệ thống', 'desc' => 'DashboardController chưa được triển khai nghiệp vụ.'];
 } elseif (preg_match('~^/admin/orders(?:$|/(?:assign|status|(?:detail/)?[1-9][0-9]*))$~', $route)) {
     $unimplementedMeta = ['menu' => 'orders', 'title' => 'Quản lý đơn hàng', 'desc' => 'OrderController chưa được triển khai nghiệp vụ.'];
-} elseif (preg_match('~^/admin/users(?:$|/(?:create|store|toggle-status|(?:detail/)?[1-9][0-9]*))$~', $route)) {
-    $unimplementedMeta = ['menu' => 'users', 'title' => 'Người dùng & Phân quyền', 'desc' => 'UserController chưa được triển khai nghiệp vụ.'];
 } elseif (preg_match('~^/admin/reviews(?:$|/toggle)$~', $route)) {
     $unimplementedMeta = ['menu' => 'reviews', 'title' => 'Đánh giá & Bình luận', 'desc' => 'ReviewController chưa được triển khai nghiệp vụ.'];
 }
