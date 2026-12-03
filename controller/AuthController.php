@@ -159,21 +159,14 @@ class AuthController
             exit;
         }
 
-        if ($user['status'] !== 'hoat_dong') {
+        $isActive = ($user['status'] === 'hoat_dong' || (int) $user['status'] === 1);
+        if (!$isActive) {
             SessionHelper::setFlash('danger', 'Tài khoản của bạn đã bị khóa.');
             header('Location: ' . SecurityHelper::url('/login'));
             exit;
         }
 
-        session_regenerate_id(true);
-
-        $_SESSION['user'] = [
-            'user_id' => $user['user_id'],
-            'full_name' => $user['full_name'],
-            'email' => $user['email'],
-            'role_id' => $user['role_id'],
-            'role_name' => $user['role_name']
-        ];
+        SessionHelper::setUser($user);
 
         SessionHelper::setFlash('success', 'Đăng nhập thành công.');
 
@@ -185,6 +178,25 @@ class AuthController
             header('Location: ' . SecurityHelper::url('/'));
         }
 
+        exit;
+    }
+
+    // Xử lý đăng xuất
+    public function logout(): void
+    {
+        if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+            header('Location: ' . SecurityHelper::url('/'), true, 302);
+            exit;
+        }
+
+        if (!SecurityHelper::verifyCsrfToken($_POST['csrf_token'] ?? null)) {
+            http_response_code(403);
+            exit('CSRF không hợp lệ');
+        }
+
+        SessionHelper::logout();
+        SessionHelper::setFlash('success', 'Đã đăng xuất thành công.');
+        header('Location: ' . SecurityHelper::url('/'), true, 302);
         exit;
     }
 }

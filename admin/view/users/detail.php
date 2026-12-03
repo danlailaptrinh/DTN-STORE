@@ -54,7 +54,7 @@ use App\Helpers\SecurityHelper;
         <div class="card border-0 shadow-sm">
             <div class="card-body p-4">
                 <h2 class="h6 fw-bold mb-3">Cập nhật phân quyền</h2>
-                <?php if ((int) $targetUser['id'] !== (int) $currentUser['id']): ?>
+                <?php if ((int) $targetUser['id'] !== (int) ($currentUser['id'] ?? 0): ?>
                     <form action="<?= SecurityHelper::url('/admin/users/update-role') ?>" method="POST">
                         <?= SecurityHelper::csrfField() ?>
                         <input type="hidden" name="user_id" value="<?= (int) $targetUser['id'] ?>">
