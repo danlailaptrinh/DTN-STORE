@@ -74,15 +74,18 @@ if (!function_exists('viewGetFlash')) {
         return SessionHelper::getFlash();
     }
 }
-
 if (!function_exists('viewCartCount')) {
     function viewCartCount(): int
     {
+        if (!\App\Helpers\SessionHelper::isLoggedIn()) {
+            return 0;
+        }
+
         if (empty($_SESSION['cart']) || !is_array($_SESSION['cart'])) {
             return 0;
         }
 
-        return array_sum(array_map('intval', $_SESSION['cart']));
+        return count($_SESSION['cart']);
     }
 }
 
@@ -105,7 +108,7 @@ if (!function_exists('viewPaymentStatusBadge')) {
     {
         return match ($status) {
             'paid' => ['label' => 'Đã thanh toán', 'class' => 'bg-success'],
-            'pending' => ['label' => 'Chờ thanh toán', 'class' => 'bg-warning text-dark'],
+            'cho_thanh_toan', 'pending', 'unpaid' => ['label' => 'Chờ thanh toán', 'class' => 'bg-warning text-dark'],
             'failed' => ['label' => 'Thất bại', 'class' => 'bg-danger'],
             default => ['label' => $status, 'class' => 'bg-secondary'],
         };

@@ -80,10 +80,13 @@ class SessionHelper
         return $currentRole === $roles;
     }
 
-    public static function logout(): void
-    {
-        self::start();
-        unset($_SESSION['user']);
-        session_regenerate_id(true);
-    }
+  public static function logout(): void
+{
+    self::start();
+
+    unset($_SESSION['user']);
+    // unset($_SESSION['cart']);
+
+    session_regenerate_id(true);
+}
 }

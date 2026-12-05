@@ -89,7 +89,7 @@
                 </div>
 
                 <div class="card-footer bg-white d-flex flex-wrap justify-content-between gap-2 py-3">
-                    <a href="<?= viewUrl('/products') ?>" class="btn btn-outline-secondary btn-sm">
+                    <a href="<?= viewUrl('/') ?>" class="btn btn-outline-secondary btn-sm">
                         <i class="bi bi-arrow-left me-1"></i>Tiếp tục mua sắm
                     </a>
                     <button type="submit" form="updateCartForm" class="btn btn-dark btn-sm px-3">
@@ -129,7 +129,7 @@
         <h2 class="h5 fw-bold">Giỏ hàng của bạn đang trống</h2>
         <p class="text-muted mb-4">Hãy chọn cho mình một chiếc điện thoại ưng ý tại DTD STORE.</p>
         <div>
-            <a href="<?= viewUrl('/products') ?>" class="btn btn-dtd px-4">Xem điện thoại ngay</a>
+            <a href="<?= viewUrl('/') ?>" class="btn btn-dtd px-4">Xem điện thoại ngay</a>
         </div>
     </div>
 <?php endif; ?>

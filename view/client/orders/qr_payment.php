@@ -109,7 +109,7 @@ $qrImageUrl = 'https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=' .
                             </tr>
                         </table>
 
-                        <?php if ($order['status'] === 'cancelled'): ?>
+                       <?php if ($order['status'] === 'da_huy'): ?>
                             <div class="alert alert-danger mb-3">
                                 <i class="bi bi-x-circle-fill me-2"></i>
                                 Đơn hàng này đã bị hủy nên không thể xác nhận thanh toán.
@@ -117,7 +117,7 @@ $qrImageUrl = 'https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=' .
                             <a href="<?= viewUrl('/orders/' . (int) $order['id']) ?>" class="btn btn-dark">
                                 <i class="bi bi-receipt me-1"></i>Xem chi tiết đơn hàng
                             </a>
-                        <?php elseif ($order['payment_status'] === 'unpaid'): ?>
+                       <?php elseif ($order['payment_status'] === 'cho_thanh_toan'): ?>
                             <form action="<?= viewUrl('/orders/' . (int) $order['id'] . '/qr-confirm') ?>" method="POST" class="d-grid gap-2">
                                 <?= viewCsrfField() ?>
                                 <button type="submit" class="btn btn-dtd btn-lg">
