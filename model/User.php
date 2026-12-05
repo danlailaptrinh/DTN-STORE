@@ -1,6 +1,3 @@
-
-// Model trống.
-
 <?php
 
 class User
@@ -77,4 +74,3 @@ class User
         ]);
     }
 }
-
