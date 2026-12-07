@@ -320,4 +320,72 @@ class Product
 
         return $rows;
     }
+    // Lấy thông tin các sản phẩm trong giỏ hàng
+// Lấy thông tin các sản phẩm trong giỏ hàng
+public function getCartProducts(array $variantIds): array
+{
+    if (empty($variantIds)) {
+        return [];
+    }
+
+    // Tạo danh sách dấu ? tương ứng với số lượng variant_id
+    $placeholders = implode(',', array_fill(0, count($variantIds), '?'));
+
+    $sql = "SELECT
+                pv.variant_id,
+                pv.ram,
+                pv.storage,
+                pv.color,
+                pv.sale_price,
+                pv.discount_price,
+                pv.stock_quantity,
+                p.product_id,
+                p.product_name,
+                p.slug,
+                p.brand,
+                p.image_list,
+                c.category_name
+            FROM product_variants pv
+            JOIN products p ON pv.product_id = p.product_id
+            LEFT JOIN categories c ON p.category_id = c.category_id
+            WHERE pv.variant_id IN ($placeholders)
+              AND pv.is_on_sale = 1
+              AND p.status = 'dang_ban'";
+
+    $stmt = $this->pdo->prepare($sql);
+    $stmt->execute($variantIds);
+
+    $rows = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+    foreach ($rows as &$row) {
+        // Xử lý ảnh chính
+        $images = json_decode((string) ($row['image_list'] ?? '[]'), true);
+        $imageList = [];
+
+        if (is_array($images)) {
+            $imageList = $images['anh_san_pham'] ?? $images;
+        }
+
+        $primaryImage = is_array($imageList)
+            ? (string) ($imageList[0] ?? '')
+            : '';
+
+        if ($primaryImage !== '' && !str_contains($primaryImage, '/')) {
+            $primaryImage = 'assets/images/products/' . $primaryImage;
+        }
+
+        // Chuẩn hóa dữ liệu cho giao diện
+        $row['primary_image'] = $primaryImage;
+        $row['product_slug'] = !empty($row['slug'])
+            ? (string) $row['slug']
+            : (string) $row['product_id'];
+
+        $row['category_name'] = (string) (
+            $row['category_name'] ?? $row['brand'] ?? ''
+        );
+    }
+    unset($row);
+
+    return $rows;
+}
 }

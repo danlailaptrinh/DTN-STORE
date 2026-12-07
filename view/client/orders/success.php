@@ -65,7 +65,7 @@ $methodLabel  = ($order['payment_method'] ?? 'cod') === 'qr_simulation'
                 <a href="<?= viewUrl('/orders/' . (int) $order['id']) ?>" class="btn btn-dark">
                     <i class="bi bi-receipt me-1"></i>Xem chi tiết đơn hàng
                 </a>
-                <a href="<?= viewUrl('/products') ?>" class="btn btn-outline-secondary">
+                <a href="<?= viewUrl('/') ?>" class="btn btn-outline-secondary">
                     <i class="bi bi-phone me-1"></i>Tiếp tục mua sắm
                 </a>
             </div>

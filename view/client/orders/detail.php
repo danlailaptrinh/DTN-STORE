@@ -39,13 +39,20 @@ $methodLabel  = ($order['payment_method'] ?? 'cod') === 'qr_simulation'
             </div>
 
             <div class="d-flex flex-wrap gap-2">
-                <?php if (($order['payment_method'] ?? '') === 'qr_simulation' && ($order['payment_status'] ?? '') === 'unpaid' && ($order['status'] ?? '') !== 'cancelled'): ?>
-                    <a href="<?= viewUrl('/orders/' . (int) $order['id'] . '/qr') ?>" class="btn btn-dtd btn-sm">
-                        <i class="bi bi-qr-code-scan me-1"></i>Thanh toán QR
-                    </a>
-                <?php endif; ?>
+               <?php if (
+    ($order['payment_method'] ?? '') === 'qr_simulation'
+    && ($order['payment_status'] ?? '') === 'cho_thanh_toan'
+    && ($order['status'] ?? '') !== 'da_huy'
+): ?>
+    <a href="<?= viewUrl('/orders/' . (int) $order['id'] . '/qr') ?>" class="btn btn-dtd btn-sm">
+        <i class="bi bi-qr-code-scan me-1"></i>Thanh toán QR
+    </a>
+<?php endif; ?>
 
-                <?php if (($order['status'] ?? '') === 'pending' && ($order['payment_status'] ?? 'unpaid') === 'unpaid'): ?>
+               <?php if (
+    ($order['status'] ?? '') === 'cho_xac_nhan'
+    && ($order['payment_status'] ?? '') === 'cho_thanh_toan'
+): ?>
                     <form action="<?= viewUrl('/orders/' . (int) $order['id'] . '/cancel') ?>"
                           method="POST"
                           onsubmit="return confirm('Bạn có chắc chắn muốn hủy đơn hàng này không?');">
