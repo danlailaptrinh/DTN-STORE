@@ -1,19 +1,18 @@
 <?php
+
 use App\Helpers\SecurityHelper;
 
-$chartLabels = array_map(fn($r) => date('d/m', strtotime($r['order_date'])), $revenueChart);
-$chartValues = array_map(fn($r) => (float) $r['daily_revenue'], $revenueChart);
+$chartLabels = array_map(fn($r) => date('d/m', strtotime($r['order_date'])), $revenueChart ?? []);
+$chartValues = array_map(fn($r) => (float) $r['daily_revenue'], $revenueChart ?? []);
 ?>
 
-<h1 class="h4 fw-bold mb-4">Tổng quan hệ thống</h1>
-
-<!-- 6 THẺ THỐNG KÊ TỪ DATABASE -->
+<!-- 6 THẺ THỐNG KÊ TỔNG QUAN -->
 <div class="row g-3 mb-4">
     <div class="col-6 col-md-4 col-xl-2">
         <div class="card stat-card shadow-sm h-100">
             <div class="card-body">
                 <div class="small text-muted mb-1">Sản phẩm</div>
-                <div class="h4 fw-bold mb-0"><?= (int) $stats['total_products'] ?></div>
+                <div class="h4 fw-bold mb-0"><?= (int) ($stats['total_products'] ?? 0) ?></div>
             </div>
         </div>
     </div>
@@ -21,7 +20,7 @@ $chartValues = array_map(fn($r) => (float) $r['daily_revenue'], $revenueChart);
         <div class="card stat-card shadow-sm h-100">
             <div class="card-body">
                 <div class="small text-muted mb-1">Danh mục</div>
-                <div class="h4 fw-bold mb-0"><?= (int) $stats['total_categories'] ?></div>
+                <div class="h4 fw-bold mb-0"><?= (int) ($stats['total_categories'] ?? 0) ?></div>
             </div>
         </div>
     </div>
@@ -29,7 +28,7 @@ $chartValues = array_map(fn($r) => (float) $r['daily_revenue'], $revenueChart);
         <div class="card stat-card shadow-sm h-100">
             <div class="card-body">
                 <div class="small text-muted mb-1">Đơn hàng</div>
-                <div class="h4 fw-bold text-primary mb-0"><?= (int) $stats['total_orders'] ?></div>
+                <div class="h4 fw-bold text-primary mb-0"><?= (int) ($stats['total_orders'] ?? 0) ?></div>
             </div>
         </div>
     </div>
@@ -37,7 +36,7 @@ $chartValues = array_map(fn($r) => (float) $r['daily_revenue'], $revenueChart);
         <div class="card stat-card shadow-sm h-100">
             <div class="card-body">
                 <div class="small text-muted mb-1">Khách hàng</div>
-                <div class="h4 fw-bold mb-0"><?= (int) $stats['total_customers'] ?></div>
+                <div class="h4 fw-bold mb-0"><?= (int) ($stats['total_customers'] ?? 0) ?></div>
             </div>
         </div>
     </div>
@@ -45,7 +44,7 @@ $chartValues = array_map(fn($r) => (float) $r['daily_revenue'], $revenueChart);
         <div class="card stat-card shadow-sm h-100">
             <div class="card-body">
                 <div class="small text-muted mb-1">Nhân viên</div>
-                <div class="h4 fw-bold mb-0"><?= (int) $stats['total_employees'] ?></div>
+                <div class="h4 fw-bold mb-0"><?= (int) ($stats['total_employees'] ?? 0) ?></div>
             </div>
         </div>
     </div>
@@ -53,19 +52,23 @@ $chartValues = array_map(fn($r) => (float) $r['daily_revenue'], $revenueChart);
         <div class="card stat-card shadow-sm h-100 border-start border-4 border-danger">
             <div class="card-body">
                 <div class="small text-muted mb-1">Tổng doanh thu</div>
-                <div class="h6 fw-bold text-danger mb-0"><?= SecurityHelper::formatPrice($stats['total_revenue']) ?></div>
+                <div class="h6 fw-bold text-danger mb-0"><?= SecurityHelper::formatPrice($stats['total_revenue'] ?? 0) ?></div>
             </div>
         </div>
     </div>
 </div>
 
+<!-- BIỂU ĐỒ & BẢNG ĐƠN HÀNG MỚI NHẤT -->
 <div class="row g-4">
     <!-- BIỂU ĐỒ DOANH THU -->
     <div class="col-lg-5">
         <div class="card border-0 shadow-sm h-100">
             <div class="card-body p-4">
                 <h2 class="h6 fw-bold mb-3">Biểu đồ doanh thu theo ngày</h2>
-                <canvas id="revenueChart" data-labels="<?= SecurityHelper::e(json_encode($chartLabels)) ?>" data-values="<?= SecurityHelper::e(json_encode($chartValues)) ?>" height="220"></canvas>
+                <canvas id="revenueChart"
+                    data-labels="<?= SecurityHelper::e(json_encode($chartLabels)) ?>"
+                    data-values="<?= SecurityHelper::e(json_encode($chartValues)) ?>"
+                    height="220"></canvas>
             </div>
         </div>
     </div>
@@ -96,15 +99,15 @@ $chartValues = array_map(fn($r) => (float) $r['daily_revenue'], $revenueChart);
                                 <?php foreach ($latestOrders as $order): ?>
                                     <?php
                                     $orderBadge   = SecurityHelper::orderStatusBadge($order['status']);
-                                    $paymentBadge = SecurityHelper::paymentStatusBadge($order['payment_status'] ?? 'unpaid');
+                                    $paymentBadge = SecurityHelper::paymentStatusBadge($order['payment_status'] ?? 'cho_thanh_toan');
                                     ?>
                                     <tr>
                                         <td class="fw-semibold">
-                                            <a href="<?= SecurityHelper::url('/admin/orders/' . (int) $order['id']) ?>" class="text-danger text-decoration-none">
+                                            <a href="<?= SecurityHelper::url('/admin/orders/' . (int) $order['order_id']) ?>" class="text-danger text-decoration-none">
                                                 #<?= SecurityHelper::e($order['order_code']) ?>
                                             </a>
                                         </td>
-                                        <td><?= SecurityHelper::e($order['receiver_name']) ?></td>
+                                        <td><?= SecurityHelper::e($order['recipient_name']) ?></td>
                                         <td class="fw-bold text-danger"><?= SecurityHelper::formatPrice($order['total_amount']) ?></td>
                                         <td><span class="badge <?= $orderBadge['class'] ?>"><?= $orderBadge['label'] ?></span></td>
                                         <td><span class="badge <?= $paymentBadge['class'] ?>"><?= $paymentBadge['label'] ?></span></td>
@@ -112,7 +115,9 @@ $chartValues = array_map(fn($r) => (float) $r['daily_revenue'], $revenueChart);
                                     </tr>
                                 <?php endforeach; ?>
                             <?php else: ?>
-                                <tr><td colspan="6" class="text-center text-muted py-3">Chưa có đơn hàng nào.</td></tr>
+                                <tr>
+                                    <td colspan="6" class="text-center text-muted py-3">Chưa có đơn hàng nào.</td>
+                                </tr>
                             <?php endif; ?>
                         </tbody>
                     </table>

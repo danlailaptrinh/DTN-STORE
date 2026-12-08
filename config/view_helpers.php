@@ -93,12 +93,12 @@ if (!function_exists('viewOrderStatusBadge')) {
     function viewOrderStatusBadge(string $status): array
     {
         return match ($status) {
-            'pending' => ['label' => 'Chờ xác nhận', 'class' => 'bg-warning text-dark'],
-            'confirmed' => ['label' => 'Đã xác nhận', 'class' => 'bg-info text-dark'],
-            'shipping' => ['label' => 'Đang giao', 'class' => 'bg-primary'],
-            'delivered' => ['label' => 'Đã giao', 'class' => 'bg-success'],
-            'cancelled' => ['label' => 'Đã hủy', 'class' => 'bg-danger'],
-            default => ['label' => $status, 'class' => 'bg-secondary'],
+            'pending', 'cho_xac_nhan'  => ['label' => 'Chờ xác nhận', 'class' => 'bg-warning text-dark'],
+            'confirmed', 'da_xac_nhan' => ['label' => 'Đã xác nhận', 'class' => 'bg-info text-dark'],
+            'shipping', 'dang_giao'    => ['label' => 'Đang giao', 'class' => 'bg-primary'],
+            'delivered', 'da_giao'     => ['label' => 'Đã giao', 'class' => 'bg-success'],
+            'cancelled', 'da_huy'      => ['label' => 'Đã hủy', 'class' => 'bg-danger'],
+            default                    => ['label' => $status, 'class' => 'bg-secondary'],
         };
     }
 }
@@ -107,10 +107,10 @@ if (!function_exists('viewPaymentStatusBadge')) {
     function viewPaymentStatusBadge(string $status): array
     {
         return match ($status) {
-            'paid' => ['label' => 'Đã thanh toán', 'class' => 'bg-success'],
+            'paid', 'da_thanh_toan'               => ['label' => 'Đã thanh toán', 'class' => 'bg-success'],
             'cho_thanh_toan', 'pending', 'unpaid' => ['label' => 'Chờ thanh toán', 'class' => 'bg-warning text-dark'],
-            'failed' => ['label' => 'Thất bại', 'class' => 'bg-danger'],
-            default => ['label' => $status, 'class' => 'bg-secondary'],
+            'failed', 'that_bai'                  => ['label' => 'Thất bại', 'class' => 'bg-danger'],
+            default                               => ['label' => $status, 'class' => 'bg-secondary'],
         };
     }
 }

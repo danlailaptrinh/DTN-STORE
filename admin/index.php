@@ -46,9 +46,13 @@ $dispatch = function (string $controllerName, string $action, array $params = []
     exit;
 };
 
-// 2. Điều hướng các route chính thức bằng switch(true)
+// 2. Điều hướng các route chính thức
 switch (true) {
-    // --- PRODUCTS ---
+    // --- DASHBOARD ---
+    case $route === '/admin':
+        $dispatch('DashboardController', 'index');
+
+        // --- PRODUCTS ---
     case $route === '/admin/products':
         $dispatch('ProductController', 'index');
     case $route === '/admin/products/create':
@@ -100,148 +104,44 @@ switch (true) {
         // --- ORDERS ---
     case $route === '/admin/orders':
         $dispatch('OrderController', 'index', [], 'GET');
-    case $route === '/admin/orders/assign':
-        $dispatch('OrderController', 'assign', [], 'POST');
-    case $route === '/admin/orders/status':
-        $dispatch('OrderController', 'updateStatus', [], 'POST');
     case (bool) preg_match('~^/admin/orders/([1-9][0-9]*)$~', $route, $m):
         $dispatch('OrderController', 'detail', [(int) $m[1]], 'GET');
+    case (bool) preg_match('~^/admin/orders/([1-9][0-9]*)/(status|payment|assign)$~', $route, $m):
+        $actionMap = [
+            'status'  => 'updateStatus',
+            'payment' => 'updatePayment',
+            'assign'  => 'assign',
+        ];
+        $dispatch('OrderController', $actionMap[$m[2]], [(int) $m[1]], 'POST');
 }
 
 // 3. Các route chưa triển khai (501) hoặc không tồn tại (404)
-// Route danh sách & thêm mới danh mục
-if ($route === '/admin/categories') {
-    if ($_SERVER['REQUEST_METHOD'] !== 'GET') {
-        http_response_code(405);
-        exit('Chỉ chấp nhận GET');
-    }
-    require_once __DIR__ . '/../config/pdo.php';
-    require_once __DIR__ . '/controller/CategoryController.php';
-    $controller = new CategoryController($pdo);
-    $controller->index();
-    exit;
-}
-
-if ($route === '/admin/categories/create') {
-    if ($_SERVER['REQUEST_METHOD'] !== 'GET') {
-        http_response_code(405);
-        exit('Chỉ chấp nhận GET');
-    }
-    require_once __DIR__ . '/../config/pdo.php';
-    require_once __DIR__ . '/controller/CategoryController.php';
-    $controller = new CategoryController($pdo);
-    $controller->create();
-    exit;
-}
-
-if ($route === '/admin/categories/store') {
-    if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-        http_response_code(405);
-        exit('Chỉ chấp nhận POST');
-    }
-    require_once __DIR__ . '/../config/pdo.php';
-    require_once __DIR__ . '/controller/CategoryController.php';
-    $controller = new CategoryController($pdo);
-    $controller->store();
-    exit;
-}
-
-if (preg_match('~^/admin/categories/edit/([1-9][0-9]*)$~', $route, $m)) {
-    if ($_SERVER['REQUEST_METHOD'] !== 'GET') {
-        http_response_code(405);
-        exit('Chỉ chấp nhận GET');
-    }
-    require_once __DIR__ . '/../config/pdo.php';
-    require_once __DIR__ . '/controller/CategoryController.php';
-    $controller = new CategoryController($pdo);
-    $controller->edit((int) $m[1]);
-    exit;
-}
-
-if (preg_match('~^/admin/categories/update/([1-9][0-9]*)$~', $route, $m)) {
-    if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-        http_response_code(405);
-        exit('Chỉ chấp nhận POST');
-    }
-    require_once __DIR__ . '/../config/pdo.php';
-    require_once __DIR__ . '/controller/CategoryController.php';
-    $controller = new CategoryController($pdo);
-    $controller->update((int) $m[1]);
-    exit;
-}
-
-if ($route === '/admin/categories/delete') {
-    if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-        http_response_code(405);
-        exit('Chỉ chấp nhận POST');
-    }
-    require_once __DIR__ . '/../config/pdo.php';
-    require_once __DIR__ . '/controller/CategoryController.php';
-    $controller = new CategoryController($pdo);
-    $controller->delete();
-    exit;
-}
-
-// Router quản lý người dùng & phân quyền (hỗ trợ cả /admin/users và /admin/user)
-if (preg_match('~^/admin/users?(?:$|/(?:[1-9][0-9]*|create|store|update-role|edit/[1-9][0-9]*|update/[1-9][0-9]*|delete|toggle-status))$~', $route)) {
-    require_once __DIR__ . '/../config/pdo.php';
-    require_once __DIR__ . '/controller/UserController.php';
-    $controller = new UserController($pdo);
-
-    if ($route === '/admin/users' || $route === '/admin/user') {
-        if ($_SERVER['REQUEST_METHOD'] !== 'GET') {
-            http_response_code(405);
-            exit('Chỉ chấp nhận GET');
-        }
-        $controller->index();
-    } elseif (preg_match('~^/admin/users?/([1-9][0-9]*)$~', $route, $m)) {
-        if ($_SERVER['REQUEST_METHOD'] !== 'GET') {
-            http_response_code(405);
-            exit('Chỉ chấp nhận GET');
-        }
-        $controller->detail((int) $m[1]);
-    } elseif ($route === '/admin/users/update-role') {
-        if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-            http_response_code(405);
-            exit('Chỉ chấp nhận POST');
-        }
-        $controller->updateRole();
-    } elseif ($route === '/admin/users/create') {
-        if ($_SERVER['REQUEST_METHOD'] !== 'GET') {
-            http_response_code(405);
-            exit('Chỉ chấp nhận GET');
-        }
-        $controller->create();
-    } elseif ($route === '/admin/users/store') {
-        if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-            http_response_code(405);
-            exit('Chỉ chấp nhận POST');
-        }
-        $controller->store();
-    } elseif ($route === '/admin/users/toggle-status') {
-        if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-            http_response_code(405);
-            exit('Chỉ chấp nhận POST');
-        }
-        $controller->toggleStatus();
-    }
-    exit;
-}
-// 3. Các route Admin đã khai báo theo cấu trúc dự án nhưng chưa triển khai Controller/Model
 $currentUser = SessionHelper::getUser();
-$is501 = true;
 
-if ($route === '/admin' || $route === '/admin/') {
-    $unimplementedMeta = ['menu' => 'dashboard', 'title' => 'Tổng quan hệ thống', 'desc' => 'DashboardController chưa được triển khai nghiệp vụ.'];
-} elseif (preg_match('~^/admin/orders(?:$|/(?:assign|status|(?:detail/)?[1-9][0-9]*))$~', $route)) {
-    $unimplementedMeta = ['menu' => 'orders', 'title' => 'Quản lý đơn hàng', 'desc' => 'OrderController chưa được triển khai nghiệp vụ.'];
-} elseif (preg_match('~^/admin/reviews(?:$|/toggle)$~', $route)) {
-    $unimplementedMeta = ['menu' => 'reviews', 'title' => 'Đánh giá & Bình luận', 'desc' => 'ReviewController chưa được triển khai nghiệp vụ.'];
-}
+$meta = match (true) {
+    (bool) preg_match('~^/admin/reviews(?:$|/toggle)$~', $route) => [
+        'code'      => 501,
+        'is501'     => true,
+        'menu'      => 'reviews',
+        'badge'     => 'bg-warning text-dark',
+        'badgeText' => 'Chức năng đang phát triển',
+        'title'     => 'Đánh giá & Bình luận',
+        'desc'      => 'ReviewController chưa được triển khai nghiệp vụ.',
+    ],
+    default => [
+        'code'      => 404,
+        'is501'     => false,
+        'menu'      => '',
+        'badge'     => 'bg-danger',
+        'badgeText' => 'HTTP 404',
+        'title'     => 'Không tìm thấy trang yêu cầu',
+        'desc'      => 'Đường dẫn không tồn tại trong hệ thống quản trị.',
+    ],
+};
 
 http_response_code($meta['code']);
 $activeMenu = $meta['menu'];
-$pageTitle  = ($is501 ? $meta['title'] : '404 - Không tìm thấy trang') . ' | ' . APP_NAME;
+$pageTitle  = ($meta['is501'] ? $meta['title'] : '404 - Không tìm thấy trang') . ' | ' . APP_NAME;
 require __DIR__ . '/view/layout/header.php';
 ?>
 <div class="card border-0 shadow-sm my-3">
@@ -254,7 +154,7 @@ require __DIR__ . '/view/layout/header.php';
             <a href="<?= SecurityHelper::url('/admin/products') ?>" class="btn btn-dtd">
                 <i class="bi bi-phone me-1"></i>Đi tới Quản lý sản phẩm
             </a>
-            <?php if ($is501): ?>
+            <?php if ($meta['is501']): ?>
                 <a href="<?= SecurityHelper::url('/admin/categories') ?>" class="btn btn-outline-secondary">
                     <i class="bi bi-tags me-1"></i>Đi tới Quản lý danh mục
                 </a>

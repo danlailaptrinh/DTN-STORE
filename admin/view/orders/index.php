@@ -1,4 +1,5 @@
 <?php
+
 use App\Helpers\SecurityHelper;
 ?>
 
@@ -11,6 +12,9 @@ use App\Helpers\SecurityHelper;
 
 <!-- BỘ LỌC TÌM KIẾM ĐƠN HÀNG -->
 <form action="<?= SecurityHelper::url('/admin/orders') ?>" method="GET" class="card border-0 shadow-sm mb-4">
+    <!-- BẮT BUỘC: Giữ lại tham số route khi submit form GET -->
+    <input type="hidden" name="route" value="/admin/orders">
+
     <div class="card-body">
         <div class="row g-3 align-items-end">
             <div class="col-md-3">
@@ -20,19 +24,18 @@ use App\Helpers\SecurityHelper;
                     name="keyword"
                     class="form-control"
                     placeholder="Mã đơn, tên hoặc SĐT nhận..."
-                    value="<?= SecurityHelper::e($filters['keyword'] ?? '') ?>"
-                >
+                    value="<?= SecurityHelper::e($filters['keyword'] ?? '') ?>">
             </div>
 
             <div class="col-md-2">
                 <label class="form-label small fw-semibold">Trạng thái đơn</label>
                 <select name="status" class="form-select">
                     <option value="">Tất cả</option>
-                    <option value="pending"   <?= ($filters['status'] ?? '') === 'pending'   ? 'selected' : '' ?>>Chờ xác nhận</option>
-                    <option value="confirmed" <?= ($filters['status'] ?? '') === 'confirmed' ? 'selected' : '' ?>>Đã xác nhận</option>
-                    <option value="shipping"  <?= ($filters['status'] ?? '') === 'shipping'  ? 'selected' : '' ?>>Đang giao hàng</option>
-                    <option value="delivered" <?= ($filters['status'] ?? '') === 'delivered' ? 'selected' : '' ?>>Đã giao hàng</option>
-                    <option value="cancelled" <?= ($filters['status'] ?? '') === 'cancelled' ? 'selected' : '' ?>>Đã hủy</option>
+                    <option value="cho_xac_nhan" <?= ($filters['status'] ?? '') === 'cho_xac_nhan' ? 'selected' : '' ?>>Chờ xác nhận</option>
+                    <option value="dang_xu_ly" <?= ($filters['status'] ?? '') === 'dang_xu_ly'   ? 'selected' : '' ?>>Đang xử lý</option>
+                    <option value="dang_giao" <?= ($filters['status'] ?? '') === 'dang_giao'    ? 'selected' : '' ?>>Đang giao hàng</option>
+                    <option value="da_giao" <?= ($filters['status'] ?? '') === 'da_giao'      ? 'selected' : '' ?>>Đã giao hàng</option>
+                    <option value="da_huy" <?= ($filters['status'] ?? '') === 'da_huy'       ? 'selected' : '' ?>>Đã hủy</option>
                 </select>
             </div>
 
@@ -40,8 +43,8 @@ use App\Helpers\SecurityHelper;
                 <label class="form-label small fw-semibold">Trạng thái thanh toán</label>
                 <select name="payment_status" class="form-select">
                     <option value="">Tất cả</option>
-                    <option value="unpaid"              <?= ($filters['payment_status'] ?? '') === 'unpaid'              ? 'selected' : '' ?>>Chưa thanh toán</option>
-                    <option value="paid"                <?= ($filters['payment_status'] ?? '') === 'paid'                ? 'selected' : '' ?>>Đã thanh toán (COD)</option>
+                    <option value="unpaid" <?= ($filters['payment_status'] ?? '') === 'unpaid'              ? 'selected' : '' ?>>Chưa thanh toán</option>
+                    <option value="paid" <?= ($filters['payment_status'] ?? '') === 'paid'                ? 'selected' : '' ?>>Đã thanh toán (COD)</option>
                     <option value="simulated_confirmed" <?= ($filters['payment_status'] ?? '') === 'simulated_confirmed' ? 'selected' : '' ?>>Đã xác nhận QR mô phỏng</option>
                 </select>
             </div>
@@ -51,7 +54,7 @@ use App\Helpers\SecurityHelper;
                 <select name="assignment" class="form-select">
                     <option value="">Tất cả</option>
                     <option value="unassigned" <?= ($filters['assignment'] ?? '') === 'unassigned' ? 'selected' : '' ?>>Chưa phân công</option>
-                    <option value="assigned"   <?= ($filters['assignment'] ?? '') === 'assigned'   ? 'selected' : '' ?>>Đã phân công</option>
+                    <option value="assigned" <?= ($filters['assignment'] ?? '') === 'assigned'   ? 'selected' : '' ?>>Đã phân công</option>
                 </select>
             </div>
 
@@ -127,7 +130,9 @@ use App\Helpers\SecurityHelper;
                         </tr>
                     <?php endforeach; ?>
                 <?php else: ?>
-                    <tr><td colspan="8" class="text-center text-muted py-4">Không tìm thấy đơn hàng nào phù hợp.</td></tr>
+                    <tr>
+                        <td colspan="8" class="text-center text-muted py-4">Không tìm thấy đơn hàng nào phù hợp.</td>
+                    </tr>
                 <?php endif; ?>
             </tbody>
         </table>

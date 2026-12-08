@@ -11,6 +11,7 @@
 
 <!-- TÌM KIẾM & LỌC -->
 <form action="<?= viewUrl('/employee/orders') ?>" method="GET" class="card border-0 shadow-sm mb-4">
+    <input type="hidden" name="route" value="/employee/orders">
     <div class="card-body">
         <div class="row g-3 align-items-end">
             <div class="col-md-5">
@@ -108,7 +109,7 @@
         <ul class="pagination">
             <?php for ($i = 1; $i <= $totalPages; $i++): ?>
                 <?php
-                $url = viewUrl('/employee/orders') . '?' . http_build_query(array_filter([
+                $url = viewUrl('/employee/orders') . '&' . http_build_query(array_filter([
                     'keyword' => $filters['keyword'] ?? '',
                     'status'  => $filters['status'] ?? '',
                     'page'    => $i,
